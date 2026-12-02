@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>КЕГЭ Трекер</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="../icons/icon-48.png" alt="" width="36" height="36">
+      <div class="brand-text">
+        <h1>КЕГЭ Трекер</h1>
+        <p>kompege.ru</p>
+      </div>
+    </div>
+    <a class="site-link" href="https://kompege.ru" target="_blank" rel="noreferrer">Открыть сайт ↗</a>
+  </header>
+
+  <main class="main">
+    <section class="stats" aria-label="Общая статистика">
+      <div class="stat">
+        <strong id="tasksTotal">0</strong>
+        <span>решено задач</span>
+      </div>
+      <div class="stat">
+        <strong id="variantsTotal">0</strong>
+        <span>пройдено вариантов</span>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>По номерам</h2>
+        <span class="hint">уникальных задач</span>
+      </div>
+      <div id="numberGrid" class="number-grid" aria-label="Количество решённых задач по номерам"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Последние задачи</h2>
+        <span class="hint">клик — открыть</span>
+      </div>
+      <div id="recentTasks" class="list"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Последние варианты</h2>
+        <span class="hint">клик — открыть</span>
+      </div>
+      <div id="recentVariants" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button id="exportBtn" type="button">Экспорт</button>
+    <button id="importBtn" type="button">Импорт</button>
+    <button id="resetBtn" type="button" class="danger">Сброс</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
